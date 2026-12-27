@@ -458,8 +458,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
     const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), WINDOW.start, 0, 0);
     if (h >= WINDOW.start && h < WINDOW.late) return now.getTime() + 45 * 60000;
-    if (h >= WINDOW.late && h < QUIET.from) return now.getTime() + 15 * 60000; // late evening: still tonight
-    if (h >= QUIET.from) d.setDate(d.getDate() + 1);
+    if (h >= WINDOW.late && h < QUIET.from - 0.5) return now.getTime() + 15 * 60000; // late evening: still tonight, if it lands before quiet hours
+    if (h >= QUIET.from - 0.5) d.setDate(d.getDate() + 1);
     return d.getTime();
   }
   function nextDay() { // "you sleep": the next day starts at 14:00. Before 10:00 that is today; otherwise tomorrow, so the afternoon and the 16-20 desk keep their places.
@@ -840,15 +840,17 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
   function choose(c) {
     requestNotifyPermission(); hideBanner();
     const dest = state.awaitingThread || STORY_ID; state.awaiting = null; state.awaitingThread = null;
-    const text = fill(c.text);
+    const text = fill(c.text), now = Date.now();
     // An action choice ("Say nothing", "Take the hand") is something the player does, not a text: it becomes an italic system line.
-    const entry = c.action ? { system: fill(typeof c.action === "string" ? c.action : c.text), at: Date.now() } : { from: "me", text, at: Date.now() };
+    const entry = c.action ? { system: fill(typeof c.action === "string" ? c.action : c.text), at: now } : { from: "me", text, at: now };
     if (c.image && !c.action) { entry.image = c.image; delete entry.text; }
     if (dest === STORY_ID) state.log.push(entry); else (state.extra[dest] = state.extra[dest] || []).push(entry);
     $("log").querySelectorAll(".draft").forEach(g => g.remove()); resetField();
     renderMsg(entry); updateNotices(); scrollLog(false); $("choices").innerHTML = "";
+    // Time of day for story conditions ({ flag: "hour", min: 20 }): the hour the player last answered.
+    state.flags.hour = new Date().getHours();
     if (c.set) applySet(c.set);
-    state.node = c.goto; state.idx = 0; state.dueAt = null; state.lastChoiceAt = Date.now(); save(); schedule();
+    state.node = c.goto; state.idx = 0; state.dueAt = null; state.lastChoiceAt = now; save(); schedule();
   }
 
   const MIC = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
@@ -1022,7 +1024,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
     // Player's own 2026 phone photos of Dana's wall: sharp, daylight from a window, no grain.
     wall_list() {
       const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
-      const rows = [["M. OKEKE", 158], ["B. TRAN", 103], ["A. FERREIRA", 49]];
+      const rows = [["M. KOWALSKI", 158], ["B. TRAN", 103], ["A. FERREIRA", 49]];
       return `<svg viewBox="0 0 240 180" role="img" aria-label="A handwritten list taped to a wall: three names, dates and 3:14 next to each, a fourth line with a question mark">
         <rect width="240" height="180" fill="#cfc8bb"/>
         <rect x="34" y="14" width="172" height="152" fill="#fbfaf5" transform="rotate(1.5 120 90)"/>
@@ -1061,7 +1063,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
         <g transform="rotate(4 186 127)" font-family="Caveat, cursive" fill="#1f2a55"><text x="165" y="120" font-size="10" font-weight="700">ASHGROVE??</text><text x="165" y="134" font-size="9">ask Marjorie</text></g></svg>`;
     },
     chart_room4() {
-      const names = ["W. PRUITT", "E. MARSH RN", "J. OYELARAN RN", "DR. T. HALLORAN", "G. SANDOVAL", "R. LINDQVIST", "M. OKEKE", "B. TRAN", "A. FERREIRA", "D. REYES"];
+      const names = ["W. PRUITT", "E. MARSH RN", "J. OYELARAN RN", "DR. T. HALLORAN", "G. SANDOVAL", "R. LINDQVIST", "M. KOWALSKI", "B. TRAN", "A. FERREIRA", "D. REYES"];
       const years = ["74", "74", "74", "74", "87", "03", "", "", "", ""];
       return `<svg viewBox="0 0 240 180" role="img" aria-label="The back of a yellowed patient chart with thirteen numbered lines, eleven filled in, the last one reads Desk">
         <defs><filter id="g5"><feTurbulence baseFrequency=".7" numOctaves="2" seed="13"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer></filter></defs>

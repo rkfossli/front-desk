@@ -14,7 +14,7 @@ Sist oppdatert: 2026-10-18 (etter full logikkrevisjon, manus v21).
 - **Etasje 13** = Resonatoren. Kjører «hver natt 3:12». Lyden (hum) kommer opp gjennom gulvet.
 - **11C** = personalleiligheten («Staff residence, utilities included», no-pets-klausul). Alltid 11C, «top residential floor, for response time». Kommode med nederste skuff som ikke går helt inn (Kevins notatbok bak). Skap med malt servicepanel. Tom bor i 11A (taket hans brummer).
 - **4B** = Marjorie. **6A** = Delgado-paret (bodde der i 1974). **7C**, **2F** (Lena), **9F** = småfolk fra arkivet.
-- Dana bor på **4017 SE Holgate, unit 3**; nøkkel under den døde bregnen; naboen Grace Okonkwo har ikke lov til dyr.
+- Dana bor på **4017 SE Holgate, unit 3**; nøkkel under den døde bregnen; naboen Grace Okonkwo (76) mater Toto i Danas leilighet to ganger om dagen; trappene er bratte, så hun klarer det ikke lenge (ch2_toto).
 - Bygget eies/drives av **Harlow Property Group**; Doug Haskett er manager.
 
 ## 2. Tiden
@@ -25,13 +25,15 @@ Sist oppdatert: 2026-10-18 (etter full logikkrevisjon, manus v21).
 - Dougs tråd på desktelefonen har **fire** like oppsigelser kl. 03:14: dag -158, -103, -49 og -21 (Dana). Doug svarer kortere for hver gang. Dana begynte rett etter nr. 3 (ca. dag -48) og etterforsket de tre første i en måned før hun gikk opp. Spilleren ser alle fire natt 1 (ch1_a_guards). Dana kjenner bare de tre første (hun leste dem på telefonen). Om den fjerde vet hun ingenting før spilleren forteller datoen (ch1_a_fourth). Hun vet heller ikke hvem som sendte den; hun slutter at det ikke var Doug fordi han «bare trodde på dem».
 - Natt 1: kortet ligger teipet under loggboka med vilje, «in case I need someone to send it up» (loggboka og ch1_plan sier det samme). Trappen på Danas side går bare opp. Indikatoren faller fra 12 til L før dørene åpner. Natt 1 vet spilleren (etter ch1_ask): Dana er mellom 11 og 14 i et 1974-bygg, fire vakter har «sluttet» likt, Danas siste loggbok-linje («Going up to see where they went. If I'm not back by»). To minutter etter kortet skriver telefonen «I q» i Dougs tråd selv og sletter det (kan ikke sendes, Ruben 01.11).
 - **Vaktordning** (godkjent, se logikk-vakt-og-telefon.md): Priya har desken 08–16 med fasttelefonen. Spilleren har desken **16–20**, låser kl. 20, sover i 11C midnatt–08 med desk-mobilen på nattbordet. Sju dagers beredskapsuke fra dag 0. Dana hadde den gamle våkne ordningen (stol til sju, piano kl. 4, brukte aldri leiligheten). Doug gjorde posten om til sleep-in for å spare penger.
-- **Motoren**: «day»-forsinkelse = kl. 14:00 neste dag. «night»-forsinkelse = vinduet kl. 20:00 (20:00–21:30 → +45 min; 21:30–23 → +15 min; ≥23 → 20:00 neste dag). Stille timer 23–08: meldinger venter til 08:00.
+- **Motoren**: «day»-forsinkelse = kl. 14:00 neste dag. «night»-forsinkelse = vinduet kl. 20:00 (20:00–21:30 → +45 min; 21:30–22:30 → +15 min; ≥22:30 → 20:00 neste dag, så det Dana lover ({window}) aldri havner i stille timer). Stille timer 23–08: meldinger venter til 08:00.
 - Derfor: **Danas 3:12 treffer spillerens klokke ca. 20:00** fra natt 2 og utover. Spilleren er da nettopp ferdig på desken / låser. Natt 1 er unntaket: der kommer heisen ca. ti minutter etter at Dana spør hva klokka er (motoren: 8 min; Dana: «maybe ten minutes away», «yours is the one that's wrong»). Natt 1 kan starte når som helst på døgnet: Dana ber spilleren gå ned til desken først (ch1_proof).
 - Ingen scene må si «go to sleep» kl. 20. Dana sier «lock your door» e.l.
 
 ### Danas klokke (Ward 12)
-- Går ca. **sju timer foran** spillerens (ch2_end). ch3_start: «It's 2:50 up here» når spilleren har 20:00.
+- Står på midnatt etter hver gang heisen har vært der, og går så igjen (ch2_end: «my clock resets to midnight every time the car comes. then it sits there. now it's moving»). Hun sier ikke hva klokka er nå («now it's running again, and not at your speed»), men spør spilleren og sier neste 3:12 som {window}, vanligvis ca. 20:00 hos spilleren. ch3_start: «It's 2:50 up here» når spilleren har 20:00.
 - Tiden går rart: «walking for what feels like an hour and the clock on the wall says four minutes».
+- Klokka hennes går tilbake til midnatt etter at heisen har vært der (ch2_end: «my clock went back to midnight after the car came. it does that»). Derfor kommer 3:12 igjen hver natt («one long night that keeps restarting», ch1_a_where).
+- Heisen på hennes side: dørene åpner, men går hun inn, lukker de seg ikke før hun går ut igjen (ch1_plan_2). Hun kan nå inn og ta ting (kortet), men ikke kjøre ned.
 - Walter: «It is 1974. The fourteenth of November. It has been the fourteenth for some time.» Hallorans siste rapport er datert 11-13-74; «next day the floor was gone».
 
 ### Dag for dag
@@ -66,7 +68,7 @@ Sist oppdatert: 2026-10-18 (etter full logikkrevisjon, manus v21).
 - Leser journaler på Hallorans kontor fra dag 3. Vet om LANTERN, Resonatoren, Composite fra **dag 4** (ch5_lantern). Vet om «name rule» fra natt 2 (journal i rom 4). Vet at Det kopierer og ikke finner på (dag 3). Vet at Det skrev til Lindqvists kone som ham (dag 4, knows_copy).
 - Vet at Marjorie finnes og prater med alle; vet **ikke** på forhånd når Marjorie tekster.
 - Har aldri fortalt noen i bygget om Kevin før spilleren (dag 4).
-- Skriver små bokstaver uten punktum når hun er redd/nær maskinen; normal tegnsetting når hun er rolig. **Aldri** smilefjes (bare 🐈).
+- Skriver små bokstaver uten punktum på slutten, hele spillet (stemmeregelen 07.11); store bokstaver bare i koder og sitater. **Aldri** smilefjes (bare 🐈).
 - Sier «elevator» om heisen generelt og «the car» om selve kupeen når den kommer, åpner eller går (vaktsjargong fra 1974-håndboka). Walter sier bare «the car». **Alle andre sier «elevator»**, også spillerens svar, systemlinjene og kapittelundertitlene (bestemt av Ruben 18.10): systemlinjene er spillerens egne øyne.
 
 ### Det (the Composite)
@@ -108,12 +110,12 @@ Sist oppdatert: 2026-10-18 (etter full logikkrevisjon, manus v21).
 
 ## 5. Listen på baksiden av journalen (rom 4)
 
-- **Tretten linjer**, en for hver pasient. Ti navn før spilleren: 1–4 fra 1974 (W. Pruitt, E. Marsh RN, J. Oyelaran RN, Dr. T. Halloran), 5 fra 1987 (G. Sandoval), 6 Lindqvist 2003, 7–10 i år (M. Okeke, B. Tran, A. Ferreira, **D. Reyes**). Linje 11 «DESK» dukker opp dag 2. Linje 12 og 13 tomme. «It wants the set.»
+- **Tretten linjer**, en for hver pasient. Ti navn før spilleren: 1–4 fra 1974 (W. Pruitt, E. Marsh RN, J. Oyelaran RN, Dr. T. Halloran), 5 fra 1987 (G. Sandoval), 6 Lindqvist 2003, 7–10 i år (M. Kowalski, B. Tran, A. Ferreira, **D. Reyes**). Linje 11 «DESK» dukker opp dag 2. Linje 12 og 13 tomme. «It wants the set.»
 - Skrevet i ulike håndskrifter; Det kan bare skrive ned ord det har fått.
 
 ## 6. Personer – faste fakta
 
-- **Dana**: født **Li Dan**; 28 år; kinesiske foreldre som drev et vaskeri; far døde da hun var 15 (hun sluttet på skolen); mor giftet seg igjen med **Hector Reyes** i Sacramento, Dana tok navnet Reyes, Kevin beholdt Li. Fullt navn «Li Dan Reyes». Krøllete brunt hår, triforce-tatovering på håndleddet («dangerous to go alone»), spiller piano (mor lærte henne, fra en plate; Clementi og Teresa Teng), jobbet på baren Lucky Devil (SE Powell), Sacramento hver jul. Katt **Toto** (oransje, ett øre, biter når han er glad). Veterinærregningen het **Gerald** (11 måneder).
+- **Dana**: født **Li Dan**; 28 år; kinesiske foreldre som drev et vaskeri; far døde da hun var 15 (hun sluttet på skolen); mor giftet seg igjen med **Hector Reyes** i Sacramento, Dana tok navnet Reyes, Kevin beholdt Li. Fullt navn «Li Dan Reyes». Krøllete brunt hår, triforce-tatovering på håndleddet («dangerous to go alone»), spiller piano (mor lærte henne, fra en plate; Clementi og Teresa Teng), jobbet på baren Sorry Otter (SE Powell), Sacramento hver jul. Katt **Toto** (oransje, ett øre, biter når han er glad). Veterinærregningen het **Gerald** (11 måneder).
 - **Kevin Li**: bror, døde 19 år gammel av overdose på et bad i Gresham, telefonen i hånden, siste sms til Dana «dangerous to go alone». Notatboken (K.L.) er hans; siste side er et brev: «Dan. Don't come get me this time. It's dangerous to go alone, take this. K.» Han kalte henne aldri Dana.
 - **Mor**: vet at Kevin døde, ikke om sms-en. Sa til politiet om Dana: «She does this.»
 - **Marjorie**: tre ektemenn i rammer; Harold er én av dem. Sherry.
@@ -135,7 +137,9 @@ Sist oppdatert: 2026-10-18 (etter full logikkrevisjon, manus v21).
 1. Du går aldri inn i heisen. Du hjelper aldri noen inn i heisen. (ch2_rule) – falsk Dana bryter denne dag 4.
 2. Ikke si navnet ditt til Det; det samler navn. (ch2_desk_name) – «Desk» er trygt.
 3. Et menneske som sier sitt fulle navn høyt blir «reoriented» og Det må slippe (journal rom 4). Virker på bygget også.
-4. Det kopierer; det finner ikke på. Det kan bare skrive det det har fått. Stillhet er det Det lytter etter.
+4. Det kopierer; det finner ikke på. Det kan bare skrive det det har fått.
+7. **Lyd og stillhet** (runde 1, 27.12): Det vet at Dana er der oppe, så pianoet forteller det ikke noe nytt. Det lytter når det blir stille, og da røper ett surr fra en telefon hvilken dør hun er bak. Derfor går hun mørk («it hears the phone», «it's getting quiet. that's the bad kind»).
+8. **Heisen på Danas side**: den åpner, men går hun inn, lukker den seg ikke før hun går ut (ch1_plan_2). Hun tror det er fordi hun gikk ut den første natta; derfor «stay in the car, keep pressing L. it's a guess» (ch2_rule).
 5. Si fra til Dana før du svarer noen andre som tekster desken.
 6. Når Resonatoren er av, svekkes Det («weakens»).
 
@@ -177,7 +181,7 @@ En replikk eller et valg som bruker et faktum noen må ha fått vite, merkes `kn
 - Alle veier går hjem til Dana (4017 SE Holgate, unit 3, nøkkel under den døde bregnen). Henter man katten, spør Dana om veggen i samme melding; ellers ber hun om veggen etterpå («it isn't the cat»). Toto blir hos Grace hvis man ikke hentet ham.
 - Hvorfor bilder: Dana vil at spilleren skal se det, og at det skal ligge på to telefoner i stedet for én vegg noen kan rydde bort. Hun forklarer hvert bilde.
 - Grace: en mann «fra bygget» kom {weekday:-3d} og spurte etter Danas ting; hun slapp ham ikke inn (grace_man). Hvem det var, er ikke sagt (Doug sine folk ryddet også boksen i 11C).
-- Veggen: listen (M. Okeke, B. Tran, A. Ferreira med datoene for de tre oppsigelsene, 3:14, «next = ?»), avisklipp (The Oregonian 15.11.1974, strømbrudd i øvre etasjer i «Calloway Tower», eier Ashgrove Institute), snittegning 1979 (12 og 13 «INFILL, SOLID») med gul lapp «ASHGROVE?? ask Marjorie». Spilleren tar med lappen (has_note).
+- Veggen: listen (M. Kowalski, B. Tran, A. Ferreira med datoene for de tre oppsigelsene, 3:14, «next = ?»), avisklipp (The Oregonian 15.11.1974, strømbrudd i øvre etasjer i «Calloway Tower», eier Ashgrove Institute), snittegning 1979 (12 og 13 «INFILL, SOLID») med gul lapp «ASHGROVE?? ask Marjorie». Spilleren tar med lappen (has_note).
 - Dana begynte noen dager etter Ferreira (ca. en måned før hun gikk opp). Marjorie talte nattevaktene før Dana gjorde det. Marjorie inviterte Dana på te «that weekend» for å fortelle om Ashgrove; Dana gikk opp før helgen (ingen fast ukedag, datoen er relativ).
 - Dana fortalte Doug om de tre («turnover is the nature of nights») og politiet («people quit») før hun gikk opp.
 - Kamera 6-opptaket: et hull på et kvarter rett før dørene åpnet seg. Dana: alltid et hull når den kommer; Doug sa opptakeren er gammel.
@@ -215,7 +219,35 @@ En replikk eller et valg som bruker et faktum noen må ha fått vite, merkes `kn
 - **Ekte Dana** skriver små bokstaver i alle meldinger fra første melding («are you there?»), og aldri punktum på slutten av en boble. Punktum inne i en melding og apostrofer er greit når hun er rolig; når hun er redd faller apostrofene bort («dont», «im»). Store bokstaver bare i koder og forkortelser (LANTERN, PT-09, 11C, 4B, L, F, SE, HVAC, TV) og i ting hun siterer mellom '…' (journaler, avisen, Kevins side). Gjelder også tråden dana_real etter slutten.
 - **Den falske** skriver store bokstaver, punktum etter hver setning, apostrofer og 🙂.
 - De fire tegnene på dag 5 (ch6): 1) den bryter Danas regler: ber spilleren hjelpe noen inn i heisen (ch6_ask) og spør etter spillerens navn (ch6_tests_intro → ch6_name_*; told_name gir «Good night, ██████» i ch7_bad, og ekte Dana sier i ch6_night at hun hørte det si navnet i hennes stemme); 2) den vet bare det som er skrevet på telefonen (Kevins side, ch6_t_kevin); 3) klokka: den svarer med spillerens klokkeslett, «Same as yours» (ch6_t_clock), mens Danas klokke aldri har fulgt spillerens; 4) for glatt: F-en sitter ikke (ch6_t_piano), perfekt bilde (ch6_t_photo), Toto (ch6_t_toto). Skrivemåten er den siste bekreftelsen (ch6_night: «the full stops»).
-- Etter gjennomlesing 07.11: arkivmeldingene der Dana skriver pent til Marjorie forklares i natt 1 (ch1_proof): «you can drop the front desk voice. capital letters were for residents. doug reads those». Den falske skriver som desktelefonen fordi den har lest arkivet.
+- Etter gjennomlesing 07.11: arkivmeldingene der Dana skriver pent til Marjorie forklares i natt 1. Fra 27.12: i `ch1_desk` (etter resepsjonssvaret, setter desk_voice), ellers i `ch1_a_believe` («and if i don't sound like the old threads: capital letters were for residents. doug spot-checks those»). Den gamle ordlyden var: «you can drop the front desk voice. capital letters were for residents. doug reads those». Den falske skriver som desktelefonen fordi den har lest arkivet.
 - Den falske svarer på Toto-spørsmålet med Danas egne ord fra dag 2, ordrett men med store bokstaver (kopierer, finner ikke på). Spilleren kan påpeke skrivemåten allerede i første melding (ch6_back_caps) og at den ikke går i mørket (ch6_t_dark).
 - I skapet: ber spilleren om fullt navn, sier den ekte «Li Dan Reyes» og den falske «Dana Reyes» («stops where the phone stopped»).
 - Valgene i finalen sier «the one without the full stops», ikke «can't spell» (Dana staver riktig).
+
+## Natt 1 og dag 2 etter poleringsrunde 1 (27.12)
+- Spilleren kan fortelle Dana om «I q» som første svar på dag 2 (`ch2_iq`) eller senere i vegghuben (`ch2_iq_w`); begge setter k_iq_told. Dana: «mine got the whole sentence» / «so it stopped, or something stopped it». Dag 3 kan bygge på k_iq_told.
+- Telefonen hennes: batteriet har stått på 41 % hele tiden (ch1_a_where).
+- Hvorfor i kveld (Ruben 27.12: ja): Dana har tekstet desktelefonen hver natt siden hun kom opp; natt 1 er første gang det står «Delivered» (ch1_a_where). Hvorfor akkurat nå er et åpent spørsmål senere dager kan svare på.
+- Kortet: loggboka sier at det ligger under den, men ingen har sett etter («nobody believes a logbook»). På 12 lå kortet på gulvet i heisen; hun tok det fra døråpningen.
+- Veggen: huben går alltid tilbake; «That's everything on the wall.» går videre. Spilleren kan fortelle om mannen og om moren (`ch2_w_mom`: «if grace asks again, tell her i'm fine»).
+- Toto: den som ikke hentet ham, får valget ved døren (`ch2_toto_late`): ta ham med (setter toto_trip) eller la ham være hos Grace.
+- Spilleren kan spørre hvordan Dana kommer ut (`ch2_out`): «the car won't take me and the stairs don't go down», «you've got a note that says ask marjorie». Servicetrappen røpes ikke.
+- Dag 2 slutter med: vær i 11C før {window} med døren låst, ta trappen opp («all eleven»). Dana er tilbake på telefonen før heisen kommer; da skal spilleren si fra om andre som tekster desken (hun ber ikke om meldinger mens hun er mørk, se regel 7). Banket på LANTERN-døren har et svarvalg (`ch2_knock`).
+- Politiveien: `ch1b_try` (spilleren kan si «I had to try»), `ch1b_door` og `ch1b_death_elevator` spoler tilbake til samme natt.
+
+## Etter poleringsrunde 2 (27.12)
+- Dana vet ikke at spilleren sover i 11C før hun spør: hun gjetter i `ch2_toto` («if doug did what he was planning, that's the staff apartment») og får det bekreftet i `ch2_sleep_under` («Every night this week.»).
+- Hun spør hva klokka er hos spilleren før hun sier {window} (`ch2_end`).
+- Kortet: Dana vet bare at det *burde* ligge under loggboka.
+- Toto hentet etter veggen: Grace ser bæreburet («My knees thank you both»). Blir han igjen, svarer Dana «okay. she'll spoil him».
+- Spilleren kan spørre hva «it» er (`ch2_it`): «it hums, it listens, and it types like us». Marjorie skal man snakke med ansikt til ansikt, ikke på tekst (`ch2_out`), og det stemmer med at hun selv inviterer på dag 3.
+- Utsatt til dag 3 (N9): hvorfor beboerne ikke advares. Skiltet kommer først opp etter Doug sin melding på dag 3, og Tom går inn i heisen natt 2, så Dana kan ikke be om skiltet på dag 2 uten at natt 2 endres.
+
+## Etter poleringsrunde 3 (27.12)
+- **Motor:** hver gang spilleren velger noe, settes flagget `hour` til klokketimen (0–23). Historien kan bruke det i `if` som andre flagg. Sporingsverktøyet kjøres med `{"hour":18}`, `{"hour":21}` og `{"hour":23}`.
+- Dag 2 etter kl. 20: valget «I'm already off. The desk's locked.» (`ch2_sleep_off`) erstatter «Eight. I lock up at eight.», og Doug-linjen i `ch2_sleep_late` mister «close up a little early».
+- Svarer spilleren på slutten av dag 2 etter kl. 22 eller før kl. 10, venter `ch2_end` til kl. 14 (forsinkelsen «day»), så Dana ikke skriver midt på natta.
+- Huber: bruk utgangsvalg, ikke automatisk hopp når alle spørsmål er tatt (armbåndshuben har nå bare «Okay. Keep moving.» som utgang). Pianohuben hopper bare når alle fire er spurt.
+- Grace stoler på spilleren fordi hen visste hvor nøkkelen lå («You knew where the key was, so I suppose that's all right»).
+- `ch2_out` («not by text») er valgfritt; dag 3 kan ikke forutsette at Dana har sagt det.
+- Kjent begrensning: svarer man etter kl. 22, flyttes resten av uka én dag (som på politiveien). Husk det ved ukedager i dag 3–6.

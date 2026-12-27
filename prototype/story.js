@@ -124,8 +124,8 @@ window.NIGHTDESK_STORY = {
         { text: "what did they tell you? that i quit?", delay: "4s" }
       ],
       choices: [
-        { text: "I heard you don't work here anymore.", goto: "ch1_proof" },
-        { text: "Nobody told me anything.", goto: "ch1_proof", set: { trust: 1 } },
+        { text: "I heard you don't work here anymore.", goto: "ch1_proof", set: { w_heard: 1 } },
+        { text: "Nobody told me anything.", goto: "ch1_proof", set: { trust: 1, w_nobody: 1 } },
         { text: "I'm the new night person. My name's", goto: "ch1_noname", set: { curiosity: 1 } }
       ]
     },
@@ -134,7 +134,7 @@ window.NIGHTDESK_STORY = {
     ch1_noname: {
       messages: [
         { text: "don't", delay: "3s" },
-        { text: "no names on this phone. not yours, not anyone's", delay: "5s" },
+        { text: "no new names on this phone. it has mine. it has everyone who ever texted the desk. it doesn't have yours", delay: "5s" },
         { text: "i'll tell you why when i can", delay: "5s" }
       ],
       goto: "ch1_proof"
@@ -144,7 +144,7 @@ window.NIGHTDESK_STORY = {
       messages: [
         { text: "dana reyes. i had your job until three weeks ago", delay: "5s" },
         { text: "same desk. i sat where you're sitting", delay: "7s" },
-        { text: "and you can drop the front desk voice. capital letters were for residents. doug spot-checks the resident threads", delay: "5s" }
+        { text: "and you can drop the front desk voice. capital letters were for residents. doug spot-checks the resident threads", delay: "5s", set: { desk_voice: 1 } }
       ],
       goto: "ch1_proof"
     },
@@ -160,24 +160,27 @@ window.NIGHTDESK_STORY = {
 
     ch1_proof: {
       messages: [
+        { text: "that's one way to put it", delay: "5s", if: { flag: "w_heard", min: 1 } },
+        { text: "no. they wouldn't", delay: "5s", if: { flag: "w_nobody", min: 1 } },
         { text: "i need you to do something and i need you to not ask why yet", delay: "8s" },
         { text: "go down to the desk if you're not there. sit where the lamp is. then look at camera 6, the elevator lobby. what floor is the elevator on?", delay: "8s" },
-        { text: "i've got an old monitor up here that shows me the same lobby. mine has said 12 for three weeks. i need to know if yours does too", delay: "9s" },
+        { text: "i've got an old monitor up here that shows me the same lobby. mine keeps going back to 12. three weeks now. i need to know if yours does too", delay: "9s" },
         { system: "The desk lamp is on, the way it always is. The monitor cycles through the cameras to your left and stops on 6. The lobby is empty. Above the elevator doors, the floor indicator reads 12. It did that once on your second night. You thought it was a glitch.", delay: "1m", set: { k_floor12: 1, at_desk: 1 } }
       ],
       choices: [
         { text: "It says 12.", goto: "ch1_floor12", set: { knows_floor: 1, curiosity: 1 }, knows: ["k_floor12"] },
-        { text: "I'm not looking at anything until you tell me what's going on.", goto: "ch1_stubborn", set: { trust: -1 } }
+        { text: "I looked. I'm not telling you what it says until you tell me what's going on.", goto: "ch1_stubborn", set: { trust: -1 } }
       ]
     },
 
     ch1_floor12: {
       messages: [
         { text: "okay. okay", delay: "4s" },
-        { text: "then yours sees it too. it isn't just me up here", delay: "5s" },
+        { text: "then yours sees it too. it isn't just my screen", delay: "5s" },
         { image: "camera6", caption: "CAM 06 · ELEVATOR LOBBY", delay: "9s", set: { k_monitor_date: 1 } },
         { text: "that's my screen. same camera, same 12", delay: "5s" },
-        { text: "there is no 12. the panel inside goes 11, 14. look next time you're in there", delay: "6s" }
+        { text: "there is no 12. the panel inside goes 11, 14. look next time you're in there", delay: "6s" },
+        { text: "12 is where i am", delay: "5s" }
       ],
       goto: "ch1_ask"
     },
@@ -188,7 +191,8 @@ window.NIGHTDESK_STORY = {
         { text: "three weeks ago i took the elevator up at 3:12. it didn't stop at 11. it didn't stop at 14", delay: "9s" },
         { text: "i'm still up here", delay: "6s" },
         { image: "camera6", caption: "CAM 06 · ELEVATOR LOBBY", delay: "7s", set: { k_monitor_date: 1 } },
-        { text: "that's mine. up here", delay: "4s" }
+        { text: "that's mine. up here", delay: "4s" },
+        { text: "and yours says 12 too. you'd have told me if it didn't", delay: "6s" }
       ],
       goto: "ch1_ask"
     },
@@ -200,7 +204,7 @@ window.NIGHTDESK_STORY = {
       ],
       choices: [
         { text: "Where are you, exactly?", goto: "ch1_a_where", set: { a1_where: 1 } },
-        { text: "What happened to the night staff before you?", goto: "ch1_a_guards", set: { a1_guards: 1, curiosity: 1 } },
+        { text: "Has this happened to anyone else?", goto: "ch1_a_guards", set: { a1_guards: 1, curiosity: 1 } },
         { text: "Why should I believe any of this?", goto: "ch1_a_believe", set: { a1_believe: 1 } }
       ]
     },
@@ -209,7 +213,7 @@ window.NIGHTDESK_STORY = {
       messages: [],
       choices: [
         { text: "Where are you, exactly?", goto: "ch1_a_where", set: { a1_where: 1 }, if: { flag: "a1_where", max: 0 } },
-        { text: "What happened to the night staff before you?", goto: "ch1_a_guards", set: { a1_guards: 1, curiosity: 1 }, if: { flag: "a1_guards", max: 0 } },
+        { text: "Has this happened to anyone else?", goto: "ch1_a_guards", set: { a1_guards: 1, curiosity: 1 }, if: { flag: "a1_guards", max: 0 } },
         { text: "Why should I believe any of this?", goto: "ch1_a_believe", set: { a1_believe: 1 }, if: { flag: "a1_believe", max: 0 } }
       ]
     },
@@ -217,10 +221,12 @@ window.NIGHTDESK_STORY = {
     ch1_a_where: {
       messages: [
         { text: "same building. between 11 and 14, where the panel says there's nothing", delay: "8s" },
-        { text: "same hallways, wrong decade. ashtrays. a calendar on the wall that says 1974", delay: "8s" },
+        { text: "same elevator lobby, wrong decade. ashtrays. a calendar on the wall that says 1974", delay: "8s" },
         { text: "i'm in a stairwell. it's the only place the hum doesn't reach", delay: "6s" },
         { text: "and before you ask: the stairs here only go up, and up ends at a door i can't open. i've tried down. every landing is 12 again", delay: "8s" },
-        { text: "my phone says three weeks. my body says one long night that keeps restarting. i haven't been hungry once. i'm trying not to think about what that means", delay: "10s" }
+        { text: "my phone says three weeks. my body says one long night that keeps restarting. i haven't been hungry once. i'm trying not to think about what that means", delay: "10s" },
+        { text: "battery's said 41 percent the whole time. i've stopped looking at it", delay: "6s" },
+        { text: "i've texted this phone every night since i got up here. tonight it says delivered", delay: "7s" }
       ],
       goto: [{ if: [{ flag: "a1_where", min: 1 }, { flag: "a1_guards", min: 1 }, { flag: "a1_believe", min: 1 }], goto: "ch1_clock" }, { goto: "ch1_ask_hub" }]
     },
@@ -230,7 +236,7 @@ window.NIGHTDESK_STORY = {
         { text: "open doug's thread on that phone. scroll up. count the 'i quit's", delay: "6s" },
         { system: "You open it. Messages sent from this phone, all with the same words: I quit. Sorry for the short notice. All of them at 3:14 in the morning.", delay: "6s", set: { k_quits_seen: 1 } },
         { text: "every night i had that phone, i read those three. {month:-158d}, {month:-103d}, {month:-49d}. three of us on nights, gone, same words, same minute", delay: "10s" },
-        { text: "i spent a month trying to find out where they went", delay: "6s" },
+        { text: "i spent every shift i had trying to find out where they went", delay: "6s" },
         { text: "how many are there now?", delay: "5s" }
       ],
       choices: [
@@ -261,14 +267,18 @@ window.NIGHTDESK_STORY = {
       messages: [
         { text: "and when i didn't call, he hired you", delay: "7s" }
       ],
-      goto: [{ if: [{ flag: "a1_where", min: 1 }, { flag: "a1_guards", min: 1 }, { flag: "a1_believe", min: 1 }], goto: "ch1_clock" }, { goto: "ch1_ask_hub" }]
+      choices: [
+        { text: "So who sent that last text, if it wasn't you?", goto: "ch1_a_who_sent" }
+      ]
     },
 
     ch1_a_believe: {
       messages: [
         { text: "you shouldn't. not yet. open the bottom drawer. the logbook. my last entry", delay: "8s" },
         { system: "The logbook's last page, in fast handwriting: '{date:-21d}. 3:05. Indicator on 12 again. Third time this month. Going up to look. Just look, doors held. Card's under this book so whoever's next can find it if I'm stupid. If I'm not back by'", delay: "6s" },
-        { text: "that's where i stopped. i meant to finish that sentence", delay: "7s" }
+        { text: "that's where i stopped. i meant to finish that sentence", delay: "7s" },
+        { text: "the card should still be under there. nobody believes a logbook", delay: "6s" },
+        { text: "and if i don't sound like the old threads: capital letters were for residents. doug spot-checks those", delay: "7s", if: { flag: "desk_voice", max: 0 } }
       ],
       goto: [{ if: [{ flag: "a1_where", min: 1 }, { flag: "a1_guards", min: 1 }, { flag: "a1_believe", min: 1 }], goto: "ch1_clock" }, { goto: "ch1_ask_hub" }]
     },
@@ -285,25 +295,39 @@ window.NIGHTDESK_STORY = {
 
     ch1_plan: {
       messages: [
-        { text: "{time}. okay. just wanted to know you're real. mine says 3:02. doesn't matter what yours says. when mine says 3:12, the car comes. ten minutes, maybe", delay: "6s", if: { flag: "gave_time", min: 1 } },
-        { text: "because it's 3:02 up here, and the clocks don't agree. for you it's maybe ten minutes away. don't do the math", delay: "6s", if: { flag: "gave_time", max: 0 } },
+        { text: "okay. just wanted to know you're real. mine says 3:02. doesn't matter what yours says. when mine says 3:12, the car comes. ten minutes, maybe", delay: "6s", if: { flag: "gave_time", min: 1 } },
+        { text: "because it's 3:02 up here, and the clocks don't agree. when mine says 3:12, the car comes. ten minutes for you, maybe. don't do the math", delay: "6s", if: { flag: "gave_time", max: 0 } },
         { text: "this is what it sounds like at 3:12. i recorded the last one with the stairwell door open. don't play it loud", delay: "8s" },
         { audio: "hum", duration: 11, delay: "4s", set: { heard_hum: 1 } }
       ],
       choices: [
-        { text: "What is that?", goto: "ch1_plan_2", set: { curiosity: 1 } },
-        { text: "I can feel it in my teeth.", goto: "ch1_plan_2", set: { trust: 1 } }
+        { text: "What is that?", goto: "ch1_plan_2", set: { curiosity: 1, hum_what: 1 } },
+        { text: "I can feel it in my teeth.", goto: "ch1_plan_2", set: { trust: 1, hum_teeth: 1 } }
       ]
     },
 
     ch1_plan_2: {
       messages: [
-        { text: "that's not a fan. it comes up through the floor every night at 3:12. teeth first, then ears", delay: "10s" },
-        { text: "when my clock says 3:12, the car will come down to L and open. nobody will be in it", delay: "10s" },
+        { text: "no idea. it comes up through the floor every night at 3:12. teeth first, then ears", delay: "10s", if: { flag: "hum_what", min: 1 } },
+        { text: "yeah. teeth first, then ears. every night at 3:12", delay: "8s", if: { flag: "hum_teeth", min: 1 } },
+        { text: "when it starts, the car comes down to L and opens. nobody will be in it", delay: "10s" },
         { text: "do not get in", delay: "3s" },
-        { text: "and no, i can't ride it back. up here its doors don't open for me, only for whatever's inside. they opened once, the night i came up", delay: "10s" },
-        { text: "lift the logbook. my key card is taped underneath. blue lanyard. i meant to hold the doors and look. i stepped out", delay: "10s" },
-        { text: "every door up here has the same card readers as ours, bolted onto 1974 doors. the card's coded to the building, not the year. without it all i've got is the elevator lobby up here and the stairwell. the monitor's in the lobby, by the stairwell door. every other door is locked", delay: "11s" },
+        { text: "and no, i can't ride it back. up here the doors open, but if i step inside they won't close. it just waits until i get out. i've tried", delay: "10s" }
+      ],
+      choices: [
+        { text: "Then what do you need from me?", goto: "ch1_plan_3" },
+        { text: "Why would I go near it?", goto: "ch1_plan_3", set: { near_why: 1 } }
+      ]
+    },
+
+    ch1_plan_3: {
+      messages: [
+        { text: "you don't. you go near the doors. ten seconds", delay: "6s", if: { flag: "near_why", min: 1 } },
+        { text: "that card under the logbook. blue lanyard. i need it", delay: "7s" },
+        { text: "i left it because i was only going to hold the doors and look. then i stepped out", delay: "8s" },
+        { text: "most doors up here have our card readers. on 1974 doors. don't think about it", delay: "8s" },
+        { text: "without the card i've got the stairwell and the elevator lobby. that's where the monitor is", delay: "8s" },
+        { text: "everything else is locked", delay: "4s" },
         { text: "when the doors open, put the card on the floor of the car and step back", delay: "7s" },
         { text: "when the hum starts i have to be in the stairwell. there's no monitor in there. so you're my eyes. tell me what the indicator does", delay: "11s" },
         { text: "i have to go dark now. it hears the phone", delay: "7s" },
@@ -346,22 +370,22 @@ window.NIGHTDESK_STORY = {
 
     ch1_end_card: {
       messages: [
-        { system: "You drop the key card on the floor of the elevator and step back. The doors close on their own." },
+        { system: "The key card lies on the floor of the empty elevator. The doors close on their own." },
         { system: "The indicator climbs. 9. 10. 11." },
         { system: "12. The indicator stays there." },
         { text: "tell me what it says", delay: "6s" }
       ],
       choices: [
         { text: "It stopped on 12.", goto: "ch1_end_card_2", set: { knows_floor: 1 } },
-        { text: "It went past 11 and the number isn't on the panel.", goto: "ch1_end_card_2", set: { curiosity: 1 } }
+        { text: "12. There is no 12.", goto: "ch1_end_card_2", set: { knows_floor: 1, curiosity: 1 } }
       ]
     },
 
     ch1_end_card_2: {
       messages: [
         { text: "hum's dropping. going out", delay: "25s", notify: true },
-        { text: "then it reached me", delay: "35s", notify: true },
-        { text: "i have my card. that means the doors up here open for me again", delay: "7s" },
+        { text: "doors were open. card was on the floor. i've got it", delay: "35s", notify: true },
+        { text: "that means the doors up here open for me now", delay: "7s" },
         { text: "thank you. i mean it", delay: "5s" },
         { text: "i'll write when it's safe. it might be a while. keep that phone on you. it's the only line i've got", delay: "9s" },
         { status: "offline" },
@@ -386,19 +410,51 @@ window.NIGHTDESK_STORY = {
     ch1b_retry: {
       messages: [
         { to: "carl", text: "Portland Police called me about a welfare check from the desk line. Camera 6 shows an empty lobby. Let's not do that again, please.", delay: "day", notify: true, if: { flag: "retry_seen", max: 0 } },
-        { text: "they came, didn't they", delay: "night", notify: true, if: { flag: "retry_seen", max: 0 } },
+        { text: "so they came", delay: "night", notify: true, if: { flag: "retry_seen", max: 0 } },
         { text: "i watched them on the monitor. two of them. one stood in the car a long time with the doors open", delay: "9s", if: { flag: "retry_seen", max: 0 } },
-        { text: "same time. same doors", delay: "night", notify: true, if: { flag: "retry_seen", min: 1 } },
-        { text: "it's 3:11 up here. i'm not going to beg twice", delay: "12s" },
+        { text: "same time. same doors", delay: "night", notify: true, if: { flag: "retry_seen", min: 1 } }
+      ],
+      goto: [{ if: { flag: "retry_seen", max: 0 }, goto: "ch1b_try" }, { goto: "ch1b_door" }]
+    },
+
+    ch1b_try: {
+      messages: [],
+      choices: [
+        { text: "I had to try.", goto: "ch1b_try_a" },
+        { text: "I'm sorry.", goto: "ch1b_try_a", set: { trust: 1 } }
+      ]
+    },
+
+    ch1b_try_a: {
+      messages: [
+        { text: "i know. i tried them too. they were polite", delay: "8s" }
+      ],
+      goto: "ch1b_door"
+    },
+
+    ch1b_door: {
+      messages: [
+        { text: "it's 3:11 up here. i'm not going to beg twice", delay: "12s", if: { flag: "retry_seen", max: 0 } },
+        { text: "it's 3:11 up here. you know the rest", delay: "12s", if: { flag: "retry_seen", min: 1 } },
         { system: "On camera 6 the indicator drops. 12. 11. 10. All the way to L.", delay: "50s" },
         { system: "You walk to the elevator. The doors stand open on an empty car.", delay: "15s" },
         { text: "doors", delay: "6s", notify: true }
       ],
       choices: [
         { text: "Card's in. Stepping back.", goto: "ch1b_card", set: { card_in_elevator: 1, retry_seen: 1 }, knows: ["k_card"] },
-        { text: "I'm getting in.", goto: "ch1_death_elevator" },
+        { text: "I'm getting in.", goto: "ch1b_death_elevator" },
         { text: "Not tonight.", goto: "ch1b_refuse", set: { trust: -1, retry_seen: 1 } }
       ]
+    },
+
+    ch1b_death_elevator: {
+      messages: [
+        { system: "You step inside. The doors close before you can turn around." },
+        { system: "The phone buzzes in your hand. There is no signal. The indicator does not say L anymore." },
+        { text: "no no no i said dont", delay: "2s" },
+        { status: "offline" }
+      ],
+      deadEnd: { rewindTo: "ch1b_door", label: "Rewind to 3:12" }
     },
 
     ch1b_refuse: {
@@ -412,12 +468,12 @@ window.NIGHTDESK_STORY = {
 
     ch1b_card: {
       messages: [
-        { system: "You drop the key card on the floor of the elevator and step back. The doors close on their own." },
+        { system: "The key card lies on the floor of the empty elevator. The doors close on their own." },
         { system: "The indicator climbs. 9. 10. 11." },
         { system: "12." },
         { text: "hum's dropping. going out", delay: "25s", notify: true },
-        { text: "then it reached me", delay: "35s", notify: true },
-        { text: "i have my card. the doors up here open for me again", delay: "7s" },
+        { text: "doors were open. card was on the floor. i've got it", delay: "35s", notify: true },
+        { text: "the doors up here open for me now", delay: "7s" },
         { text: "thank you. i mean it. even if you made me wait a night", delay: "8s", if: { flag: "retry_seen", max: 1 } },
         { text: "thank you. i mean it. even if you made me wait", delay: "8s", if: { flag: "retry_seen", min: 2 } },
         { text: "i'll write when it's safe. keep that phone on you. it's the only line i've got", delay: "9s" },
@@ -433,20 +489,62 @@ window.NIGHTDESK_STORY = {
       messages: [
         { text: "you up?", delay: "day", notify: true },
         { text: "sorry. old habit. when i had your job i'd sleep till two after a night like that", delay: "8s" },
-        { text: "i know it's different now. you get the apartment and a bed, and the phone on the nightstand. doug was already talking about changing it before i left. cheaper than paying someone to stay awake", delay: "12s" },
         { text: "i'm in. the card worked. i've been walking for what feels like an hour and the clock on the wall says it's been four minutes", delay: "14s" }
       ],
       choices: [
-        { text: "I'm here. Are you okay?", goto: "ch2_inside", set: { trust: 1 } },
-        { text: "Where have you been? It's been hours down here.", goto: "ch2_inside" },
-        { text: "Dana, what is that place?", goto: "ch2_inside", set: { curiosity: 1 } }
+        { text: "I'm here. Are you okay?", goto: "ch2_inside", set: { trust: 1, in_ok: 1 } },
+        { text: "Where have you been? It's been hours down here.", goto: "ch2_inside", set: { in_hours: 1 } },
+        { text: "Dana, what is that place?", goto: "ch2_inside", set: { curiosity: 1, in_what: 1 } },
+        { text: "The phone typed by itself after the car left. In Doug's thread.", goto: "ch2_iq", set: { k_iq_told: 1, curiosity: 1 } }
       ]
+    },
+
+    // The "I q" at the end of night 1 is the first thing a player wants to tell her.
+    ch2_iq: {
+      messages: [
+        { text: "how far did it get", delay: "8s" }
+      ],
+      choices: [
+        { text: "'I q.' Then it deleted it.", goto: "ch2_iq_2" }
+      ]
+    },
+
+    ch2_iq_2: {
+      messages: [
+        { text: "mine got the whole sentence", delay: "9s" },
+        { text: "so it stopped, or something stopped it. i don't like either one", delay: "8s" }
+      ],
+      choices: [
+        { text: "Are you okay?", goto: "ch2_inside", set: { trust: 1, in_ok: 1 } },
+        { text: "Dana, what is that place?", goto: "ch2_inside", set: { curiosity: 1, in_what: 1 } }
+      ]
+    },
+
+    // Second chance to tell her, for players who asked how she was first.
+    ch2_iq_w: {
+      messages: [
+        { text: "how far did it get", delay: "8s" }
+      ],
+      choices: [
+        { text: "'I q.' Then it deleted it.", goto: "ch2_iq_w2" }
+      ]
+    },
+
+    ch2_iq_w2: {
+      messages: [
+        { text: "mine got the whole sentence", delay: "9s" },
+        { text: "so it stopped, or something stopped it. i don't like either one", delay: "8s" }
+      ],
+      goto: "ch2_wall_hub"
     },
 
     ch2_inside: {
       messages: [
-        { text: "i'm okay. define okay. i'm not bleeding", delay: "6s" },
-        { text: "walking it is worse than describing it. same hallways, same stupid narrow windows, an ashtray on every table. everything's beige", delay: "12s" },
+        { text: "i'm okay. define okay. i'm not bleeding", delay: "6s", if: { flag: "in_ok", min: 1 } },
+        { text: "hours. okay. up here i'd have sworn it was one. i'm not bleeding, if that's next", delay: "7s", if: { flag: "in_hours", min: 1 } },
+        { text: "ask me when i've found a wall that isn't beige", delay: "6s", if: [{ flag: "in_what", min: 1 }, { flag: "in_ok", max: 0 }] },
+        { text: "walking it is worse than describing it. same hallways, same stupid narrow windows, an ashtray on every table", delay: "12s" },
+        { text: "everything's beige", delay: "3s", if: { flag: "in_what", max: 0 } },
         { image: "ward12", caption: "Sent 1 photo", delay: "9s", set: { saw_photo: 1 } },
         { text: "nobody's here. i keep wanting to write 'everybody's here' and i don't know why", delay: "11s" },
         { text: "before anything else. i need a favor and it's going to sound insane given the circumstances", delay: "10s" }
@@ -470,14 +568,14 @@ window.NIGHTDESK_STORY = {
       messages: [
         { text: "i have a cat. toto. orange, one ear, judgmental", delay: "6s" },
         { text: "my neighbor mrs. okonkwo will have been feeding him since i didn't come home. she'll have texted the desk by now too, she's that kind. check the phone", delay: "13s" },
-        { text: "her lease doesn't allow pets and her landlord is the kind who counts. she can't keep doing it", delay: "9s" },
-        { text: "i need him somewhere i know. 4017 SE holgate, unit 3. key's under the dead fern. don't judge the fern", delay: "10s", set: { k_dana_home: 1 } },
-        { text: "take him to your place", delay: "5s" }
+        { text: "she's seventy-six and my stairs are steep. twice a day for three weeks. she can't keep doing it", delay: "9s" },
+        { text: "so i need you to go get him. 4017 SE holgate, unit 3. key's under the dead fern. don't judge the fern", delay: "10s", set: { k_dana_home: 1 } },
+        { text: "take him to your place. if doug did what he was planning, that's the staff apartment. take him there anyway", delay: "8s" }
       ],
       choices: [
         { text: "I'll go get him today.", goto: "ch2_toto_yes", set: { fed_toto: 1, trust: 2, toto_trip: 1 } },
         { text: "I'll ask Mrs. Okonkwo to hang on a few more days.", goto: "ch2_toto_later", set: { fed_toto: 1 } },
-        { text: "Dana, I'm not crossing town for a cat right now.", goto: "ch2_toto_no", set: { trust: -2 } }
+        { text: "Dana, I'm not crossing town for a cat right now.", goto: "ch2_toto_no", set: { trust: -2, toto_refused: 1 } }
       ]
     },
 
@@ -486,12 +584,12 @@ window.NIGHTDESK_STORY = {
         { text: "okay", delay: "6s" },
         { text: "okay. thank you", delay: "4s" },
         { text: "he bites when he's happy. don't take it personally. text me when you've got him", delay: "7s" },
-        { text: "and while you're there. behind my bedroom door there's a wall of paper. everything i found out about the three before me, before i went up", delay: "12s", set: { k_wall_told: 1 } },
-        { text: "photograph it and send it to me, one piece at a time. i'll tell you what each one means. then it's on two phones and not just one wall somebody can tidy away", delay: "11s" },
+        { text: "and while you're there. behind my bedroom door there's a wall of paper. everything i dug up on the three before me", delay: "12s", set: { k_wall_told: 1 } },
+        { text: "photograph it and send it to me, one piece at a time. i'll tell you what each one means. then it's on two phones and not just one wall somebody can clear with a trash bag", delay: "11s" },
         { text: "i'm going to look at the rest of this floor while you're gone", delay: "6s" },
         { status: "offline" },
         { system: "Bus 17 to SE Holgate. Unit 3 has a dead fern, a key under it, and a very loud cat behind the door.", delay: "50m" },
-        { to: "okonkwo", text: "Are you the one from the building? I saw you go in. This is the only number I have for you people, the one Dana gave me. If you're here for Toto, his carrier's in the hall closet and his food's under the sink.", delay: "20s", notify: true }
+        { to: "okonkwo", text: "Is that the front desk in Dana's apartment? I saw you go in. You knew where the key was, so I suppose that's all right. This is the only number I have for you people, the one Dana gave me. If you're here for Toto, his carrier's in the hall closet and his food's under the sink.", delay: "20s", notify: true }
       ],
       thread: "okonkwo",
       choices: [
@@ -503,11 +601,11 @@ window.NIGHTDESK_STORY = {
     ch2_toto_home: {
       messages: [
         { to: "okonkwo", text: "Have you heard from her? Anything?", delay: "9s", if: { flag: "grace_texted", max: 0 } },
-        { to: "okonkwo", text: "All right. Be quick, he gets ideas about the door.", delay: "9s", if: { flag: "grace_texted", min: 1 } }
+        { to: "okonkwo", text: "All right. Shout if he bites.", delay: "9s", if: { flag: "grace_texted", min: 1 } }
       ],
       thread: "okonkwo",
       choices: [
-        { text: "I'm trying to find out.", goto: "ch2_grace_man", set: { trust: 1 }, if: { flag: "grace_texted", max: 0 } },
+        { text: "I'm still trying to find out where she is.", goto: "ch2_grace_man", set: { trust: 1 }, if: { flag: "grace_texted", max: 0 } },
         { text: "Nothing I can explain yet.", goto: "ch2_grace_man", if: { flag: "grace_texted", max: 0 } },
         { text: "I will.", goto: "ch2_grace_man", if: { flag: "grace_texted", min: 1 } }
       ]
@@ -522,7 +620,7 @@ window.NIGHTDESK_STORY = {
       thread: "okonkwo",
       choices: [
         { text: "That was right. Please don't let anyone in.", goto: "ch2_wall", set: { grace_man: 1, trust: 1 } },
-        { text: "Probably my manager. You did the right thing.", goto: "ch2_wall", set: { grace_man: 1 } }
+        { text: "Maybe my manager. Don't let him in if he comes back.", goto: "ch2_wall", set: { grace_man: 1 } }
       ]
     },
 
@@ -545,21 +643,24 @@ window.NIGHTDESK_STORY = {
         { text: "The list", goto: "ch2_w_list", image: "wall_list", caption: "You sent a photo", set: { w_list: 1 }, if: { flag: "w_list", max: 0 } },
         { text: "The clipping", goto: "ch2_w_clip", image: "wall_clipping", caption: "You sent a photo", set: { w_clip: 1 }, if: { flag: "w_clip", max: 0 } },
         { text: "The floor plan", goto: "ch2_w_plan", image: "wall_plan", caption: "You sent a photo", set: { w_plan: 1 }, if: { flag: "w_plan", max: 0 } },
-        { text: "Dana, why didn't you tell anyone about this?", goto: "ch2_w_why", set: { w_why: 1 }, if: { flag: "w_why", max: 0 } },
-        { text: "A man from the building came for your things on {weekday:-3d}. Grace didn't let him in.", goto: "ch2_w_man", set: { w_man: 1 }, if: [{ flag: "w_man", max: 0 }, { flag: "grace_man", min: 1 }] }
+        { text: "Dana, why didn't you tell anyone what's on this wall?", goto: "ch2_w_why", set: { w_why: 1 }, if: { flag: "w_why", max: 0 } },
+        { text: "A man from the building came for your things on {weekday:-3d}. Grace didn't let him in.", goto: "ch2_w_man", set: { w_man: 1 }, if: [{ flag: "w_man", max: 0 }, { flag: "grace_man", min: 1 }] },
+        { text: "Something else. The phone typed by itself after the car left. In Doug's thread.", goto: "ch2_iq_w", set: { k_iq_told: 1, curiosity: 1 }, if: { flag: "k_iq_told", max: 0 } },
+        { text: "Grace says to call your mother.", goto: "ch2_w_mom", set: { w_mom: 1 }, if: { flag: "w_mom", max: 0 } },
+        { text: "That's everything on the wall.", goto: "ch2_wall_done", if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }] }
       ]
     },
 
     ch2_w_list: {
       messages: [
         { text: "you're in. good", delay: "40s", notify: true, if: { flag: "w_first", max: 0 }, set: { w_first: 1 } },
-        { text: "those are the three texts you counted. with names. m. okeke, b. tran, a. ferreira. on nights, all three", delay: "10s", knows: ["k_quits_seen"] },
+        { text: "that's the first three you counted, with names. m. kowalski, b. tran, a. ferreira. all nights", delay: "10s", knows: ["k_quits_seen"] },
         { text: "i kept their names on paper, not on this phone. i know, i just typed them. it already has those three", delay: "9s" },
         { text: "nobody overlapped. each one started a few days after the last one quit. doug hires fast", delay: "8s" },
         { text: "i started a few days after ferreira. marjorie in 4B counted them before i did. she keeps track of the night clerks like other people watch birds", delay: "10s", set: { k_marjorie_counts: 1 } },
         { text: "the question mark at the bottom was going to be me. i just didn't know it yet", delay: "8s" }
       ],
-      goto: [{ if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }], goto: "ch2_wall_done" }, { goto: "ch2_wall_hub" }]
+      goto: "ch2_wall_hub"
     },
 
     ch2_w_clip: {
@@ -570,7 +671,7 @@ window.NIGHTDESK_STORY = {
         { text: "an institute. it wasn't apartments then. not the top of it", delay: "7s" },
         { text: "and the date on my monitor up here says 11-14-74. the night that paper is about", delay: "9s", knows: ["k_monitor_date"] }
       ],
-      goto: [{ if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }], goto: "ch2_wall_done" }, { goto: "ch2_wall_hub" }]
+      goto: "ch2_wall_hub"
     },
 
     ch2_w_plan: {
@@ -579,9 +680,9 @@ window.NIGHTDESK_STORY = {
         { text: "1979 renovation drawings. the city keeps them on microfiche. three dollars a page", delay: "8s" },
         { text: "look at 12 and 13. 'Infill, solid.' they didn't take two floors out. they filled them with concrete and took two buttons off the panel", delay: "10s", set: { k_infill: 1 } },
         { text: "so yes, i know. i'm standing in concrete. don't ask me how that works, i'm in a hallway with carpet", delay: "9s" },
-        { text: "the sticky note says ASHGROVE?? ask marjorie. i did ask her. she said come up for tea that weekend and she'd tell me everything. i went up before the weekend came", delay: "10s", set: { k_marjorie_tea: 1 } }
+        { text: "the sticky note's mine. 'ASHGROVE?? ask Marjorie.' i did ask her. she said come up for tea that weekend and she'd tell me everything. i went up before the weekend came", delay: "10s", set: { k_marjorie_tea: 1 } }
       ],
-      goto: [{ if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }], goto: "ch2_wall_done" }, { goto: "ch2_wall_hub" }]
+      goto: "ch2_wall_hub"
     },
 
     ch2_w_why: {
@@ -590,33 +691,68 @@ window.NIGHTDESK_STORY = {
         { text: "then i told the police. they read the three texts and said people quit", delay: "8s" },
         { text: "so i stopped telling and started looking", delay: "5s" }
       ],
-      goto: [{ if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }], goto: "ch2_wall_done" }, { goto: "ch2_wall_hub" }]
+      goto: "ch2_wall_hub"
     },
 
     ch2_w_man: {
       messages: [
-        { text: "doug doesn't do house calls", delay: "8s" },
-        { text: "so somebody sent him. somebody who thinks there's something here worth taking. good for grace", delay: "9s" }
+        { text: "that wasn't doug. doug doesn't do house calls", delay: "8s" },
+        { text: "so doug sent him, or somebody else did. either way there's something in there worth taking. good for grace", delay: "9s" }
       ],
-      goto: [{ if: [{ flag: "w_list", min: 1 }, { flag: "w_clip", min: 1 }, { flag: "w_plan", min: 1 }], goto: "ch2_wall_done" }, { goto: "ch2_wall_hub" }]
+      goto: "ch2_wall_hub"
+    },
+
+    ch2_w_mom: {
+      messages: [
+        { text: "with what. this only reaches you", delay: "9s" },
+        { text: "if grace asks again, tell her i'm fine. that's all. please", delay: "7s" }
+      ],
+      goto: "ch2_wall_hub"
     },
 
     ch2_wall_done: {
       messages: [
         { text: "so now you know what i knew when i went up. it's not much. it was enough to get me here", delay: "10s" },
-        { text: "take the sticky note. leave the rest. if he comes back for it, let him think i never got past three names, a newspaper and a drawing", delay: "9s", set: { has_note: 1 }, if: { flag: "w_man", min: 1 } },
+        { text: "take the sticky note. leave the rest. if that man comes back for it, let him think i never got past three names, a newspaper and a drawing", delay: "9s", set: { has_note: 1 }, if: { flag: "w_man", min: 1 } },
         { text: "take the sticky note. leave the rest. if somebody comes for it, let them think i never got past three names, a newspaper and a drawing", delay: "9s", set: { has_note: 1 }, if: { flag: "w_man", max: 0 } },
         { system: "Back in 11C. Toto walks the whole room once, then sits on the bed and stares at the ceiling.", delay: "40m", if: { flag: "toto_trip", min: 1 } },
-        { system: "Bus 17 back to the Calloway and up to 11C, the yellow note in your pocket. Toto stays behind with Grace.", delay: "40m", if: { flag: "toto_trip", max: 0 } }
+        { system: "On your way out, Toto follows you to the door, yelling.", delay: "20s", if: { flag: "toto_trip", max: 0 } }
       ],
-      goto: [{ if: { flag: "toto_trip", min: 1 }, goto: "ch2_toto_back" }, { goto: "ch2_perk" }]
+      goto: [{ if: { flag: "toto_trip", min: 1 }, goto: "ch2_toto_back" }, { goto: "ch2_toto_late" }]
+    },
+
+    // The player is standing next to the cat. They get to take him after all.
+    ch2_toto_late: {
+      messages: [],
+      choices: [
+        { text: "Toto's yelling at me. I'm taking him.", goto: "ch2_toto_take", set: { toto_trip: 1 } },
+        { text: "I'm leaving Toto with Grace.", goto: "ch2_toto_leave" }
+      ]
+    },
+
+    ch2_toto_take: {
+      messages: [
+        { text: "so you did cross town for a cat. i'm not going to say anything. carrier's in the hall closet", delay: "8s", if: { flag: "toto_refused", min: 1 } },
+        { text: "okay. thank you. carrier's in the hall closet", delay: "7s", if: { flag: "toto_refused", max: 0 } },
+        { to: "okonkwo", text: "I see you've got the carrier. Good. My knees thank you both.", delay: "1m", notify: true },
+        { system: "Bus 17 back with a carrier that won't stop complaining. In 11C Toto walks the whole room once, then sits on the bed and stares at the ceiling.", delay: "40m" }
+      ],
+      goto: "ch2_toto_back"
+    },
+
+    ch2_toto_leave: {
+      messages: [
+        { text: "okay. she'll spoil him", delay: "8s" },
+        { system: "Bus 17 back to the Calloway and up to 11C, the yellow note in your pocket. Toto stays behind in unit 3. Grace will keep feeding him.", delay: "40m" }
+      ],
+      goto: "ch2_perk"
     },
 
     ch2_toto_back: {
       messages: [],
       choices: [
         { text: "Send photo", goto: "ch2_toto_photo", image: "toto", caption: "You sent a photo", set: { fed_toto: 1, toto_home: 1, toto_pic: 1 } },
-        { text: "Got him. He's in 11C.", goto: "ch2_toto_text", set: { fed_toto: 1, toto_home: 1 } }
+        { text: "Got him. He's on my bed, judging me.", goto: "ch2_toto_text", set: { fed_toto: 1, toto_home: 1 } }
       ]
     },
 
@@ -625,7 +761,7 @@ window.NIGHTDESK_STORY = {
         { text: "oh", delay: "25s", notify: true },
         { text: "oh he's fat. grace has been feeding him like a grandmother", delay: "6s" },
         { text: "he's looking at the ceiling. he knows where i am", delay: "8s" },
-        { text: "thank you. i mean it", delay: "5s" },
+        { text: "okay. thank you. shut up. thank you", delay: "5s" },
         { text: "🐈", delay: "3s" }
       ],
       goto: "ch2_perk"
@@ -634,7 +770,7 @@ window.NIGHTDESK_STORY = {
     ch2_toto_text: {
       messages: [
         { text: "you're a saint. a saint in a staff residence with a no-pets clause", delay: "25s", notify: true, set: { toto_text: 1 } },
-        { text: "does he sit and look at the ceiling? he does that at home with the upstairs neighbor. up here that's me", delay: "10s" },
+        { text: "bet he's looking at the ceiling. he does that at home with the upstairs neighbor. up here that's me", delay: "10s" },
         { text: "🐈", delay: "3s" }
       ],
       goto: "ch2_perk"
@@ -674,13 +810,15 @@ window.NIGHTDESK_STORY = {
     // Players who don't fetch the cat still go for the wall: it's the investigation, not a favor.
     ch2_wall_ask: {
       messages: [
-        { text: "one thing i do need, and it isn't the cat. behind my bedroom door at home there's a wall of paper. everything i found out about the three before me, before i went up", delay: "12s", set: { k_wall_told: 1 } },
-        { text: "photograph it and send it to me, one piece at a time. i'll tell you what each one means. then it's on two phones and not just one wall somebody can tidy away", delay: "11s" },
+        { text: "what i do need isn't the cat. behind my bedroom door at home there's a wall of paper. everything i dug up on the three before me", delay: "12s", set: { k_wall_told: 1 }, if: { flag: "toto_refused", min: 1 } },
+        { text: "okay. that's the cat. there's something else, and it can't wait a few days. behind my bedroom door at home there's a wall of paper. everything i dug up on the three before me", delay: "12s", set: { k_wall_told: 1 }, if: { flag: "toto_refused", max: 0 } },
+        { text: "photograph it and send it to me, one piece at a time. i'll tell you what each one means. then it's on two phones and not just one wall somebody can clear with a trash bag", delay: "11s" },
         { text: "key's under the fern. i'll be walking the floor. text me from my bedroom", delay: "8s" }
       ],
       choices: [
         { text: "Okay. I'll go now.", goto: "ch2_wall_trip", set: { trust: 1 } },
-        { text: "Not for the cat. For the wall. Fine.", goto: "ch2_wall_trip" }
+        { text: "So I'm crossing town today after all. Fine.", goto: "ch2_wall_trip", if: { flag: "toto_refused", max: 0 } },
+        { text: "Not for the cat. For the wall. Fine.", goto: "ch2_wall_trip", if: { flag: "toto_refused", min: 1 } }
       ]
     },
 
@@ -689,26 +827,28 @@ window.NIGHTDESK_STORY = {
         { status: "offline" },
         { system: "Bus 17 to SE Holgate. Unit 3 has a dead fern and a key under it. Toto shouts at you from the kitchen.", delay: "50m" },
         { to: "okonkwo", text: "I saw you go in. You came sooner than you said. He's fed, I was just there. Don't let him out.", delay: "20s", notify: true, if: { flag: "grace_texted", min: 1 } },
-        { to: "okonkwo", text: "Are you the one from the building? I saw you go in. This is the only number I have for you people, the one Dana gave me. I'm still feeding him in there. Don't let him out.", delay: "20s", notify: true, if: { flag: "grace_texted", max: 0 } }
+        { to: "okonkwo", text: "Is that the front desk in Dana's apartment? I saw you go in. You knew where the key was, so I suppose that's all right. This is the only number I have for you people, the one Dana gave me. I'm still feeding him in there. Don't let him out.", delay: "20s", notify: true, if: { flag: "grace_texted", max: 0 } }
       ],
       thread: "okonkwo",
       choices: [
-        { text: "It's me. I won't. Thank you, Grace.", goto: "ch2_toto_home", set: { trust: 1 } },
+        { text: "Yes, it's me. I won't. Thank you, Grace.", goto: "ch2_toto_home", set: { trust: 1 }, if: { flag: "grace_texted", max: 0 } },
+        { text: "I won't. Thank you, Grace.", goto: "ch2_toto_home", set: { trust: 1 }, if: { flag: "grace_texted", min: 1 } },
         { text: "I'll only be a few minutes.", goto: "ch2_toto_home" }
       ]
     },
 
     ch2_perk: {
       messages: [
-        { text: "different question. the room they gave you. that one's about you", delay: "15s", if: { flag: "toto_trip", max: 0 } },
+        { text: "different question. this one's about you. that room they gave you", delay: "15s", if: { flag: "toto_trip", max: 0 } },
+        { text: "that room he's sitting in. i want to ask you about it", delay: "12s", if: { flag: "toto_trip", min: 1 } },
         { text: "the free room is the one real perk of the job. 'Staff residence, utilities included.' i never used it", delay: "9s" },
-        { text: "toto doesn't do elevators, and i don't do no-pets clauses. i kept a box of stuff in the closet and that was it", delay: "10s" },
+        { text: "toto doesn't do elevators, and doug has a key to that room. i kept a box in the closet and some papers in the dresser and that was it", delay: "10s" },
         { text: "which unit did they give you?", delay: "5s" }
       ],
       choices: [
         { text: "11C.", goto: "ch2_11c" },
-        { text: "Why does it matter which unit?", goto: "ch2_11c", set: { curiosity: 1 } },
-        { text: "I'd rather not say.", goto: "ch2_11c_careful", set: { trust: 1 } }
+        { text: "Why does it matter which unit?", goto: "ch2_11c", set: { curiosity: 1, unit_why: 1 } },
+        { text: "I'd rather not say.", goto: "ch2_11c_careful", set: { trust: 1, unit_careful: 1 } }
       ]
     },
 
@@ -722,21 +862,33 @@ window.NIGHTDESK_STORY = {
 
     ch2_11c: {
       messages: [
-        { text: "11C. they always give 11C. 'Top residential floor, for response time.'", delay: "7s" }
+        { text: "11C. they always give 11C. 'Top residential floor, for response time.'", delay: "7s", if: { flag: "unit_why", max: 0 } },
+        { text: "because i think it's 11C. it's always 11C. 'Top residential floor, for response time.'", delay: "7s", if: { flag: "unit_why", min: 1 } }
       ],
       goto: "ch2_sleep_under"
     },
 
     ch2_sleep_under: {
       messages: [
-        { text: "and now it's sleep-in, so you don't even get to say no to the room. doug's idea. cheaper than someone awake in the chair, and closer to it", delay: "10s" },
-        { text: "you sleep right under it. i need you to know that", delay: "8s" },
+        { text: "and you sleep there, right? on call. doug was talking about it before i left. cheaper than paying someone to stay awake", delay: "10s" }
+      ],
+      choices: [
+        { text: "Every night this week.", goto: "ch2_sleep_under_2", if: { flag: "unit_careful", max: 0 } },
+        { text: "You already know the answer to that.", goto: "ch2_sleep_under_2", if: { flag: "unit_careful", min: 1 } }
+      ]
+    },
+
+    ch2_sleep_under_2: {
+      messages: [
+        { text: "so doug did it. you don't even get to say no to the room", delay: "7s" },
+        { text: "you sleep right under this floor. i need you to know that", delay: "8s" },
+        { text: "and yes, i sent my cat there. he'll tell you before the ceiling does", delay: "7s", if: [{ flag: "toto_trip", min: 1 }, { flag: "toto_refused", max: 0 }] },
         { text: "tom in 11A says the ceiling hums. he thinks it's the HVAC", delay: "7s" },
         { text: "did they clear my box out of the closet?", delay: "9s" }
       ],
       choices: [
         { text: "The closet was empty when I moved in.", goto: "ch2_drawer" },
-        { text: "I haven't looked. What was in it?", goto: "ch2_drawer", set: { curiosity: 1 } }
+        { text: "There's no box. What was in it?", goto: "ch2_drawer", set: { curiosity: 1 } }
       ]
     },
 
@@ -773,7 +925,7 @@ window.NIGHTDESK_STORY = {
     ch2_notebook_joke: {
       messages: [
         { text: "lol", delay: "5s" },
-        { text: "a spy who dropped out of high school and lives with a one-eared cat. the agency has standards", delay: "8s" },
+        { text: "a spy with a one-eared cat and a dead fern. the agency has standards", delay: "8s" },
         { text: "it's not hidden. it fell. i didn't go back for it because i didn't want to be in that room longer than i had to", delay: "10s" },
         { text: "don't read the last page", delay: "5s" }
       ],
@@ -783,11 +935,11 @@ window.NIGHTDESK_STORY = {
     // Evening desk. The player finds something on their own before Dana's next message.
     ch2_evening: {
       messages: [
-        { system: "Evening desk, four to eight. Between a parcel and a lost key you wind camera 6 back to when the car came. Empty lobby, 12 above the doors the way you saw it, and then a hole: the timestamp jumps a quarter of an hour, right before the doors opened. No open car, no you walking over.", delay: "1h 30m", set: { k_tape: 1 } }
+        { system: "Back at the desk for the evening. Between a parcel and a lost key you rewind camera 6 to when the car came. Empty lobby, 12 above the doors the way you saw it. Then the timestamp jumps a quarter of an hour. The doors never open. You never walk over.", delay: "1h 30m", set: { k_tape: 1 } }
       ],
       choices: [
         { text: "Dana. The camera 6 recording has a hole in it. Right when the car came.", goto: "ch2_evening_dana", set: { knows_tape: 1, k_tape_told: 1 }, knows: ["k_tape"] },
-        { text: "Say nothing. Keep watching the lobby.", action: "You say nothing and keep watching the lobby.", goto: "ch2_piano" }
+        { text: "Say nothing. She's got enough up there.", action: "You say nothing. She's got enough up there. You keep watching the lobby.", goto: "ch2_piano" }
       ]
     },
 
@@ -819,9 +971,10 @@ window.NIGHTDESK_STORY = {
     ch2_piano_hub: {
       messages: [],
       choices: [
-        { text: "Still. That was beautiful.", goto: "ch2_piano_warm", set: { spark: 1, piano_q: 1, pq_warm: 1 }, if: { flag: "pq_warm", max: 0 } },
-        { text: "Where did you learn?", goto: "ch2_piano_curious", set: { curiosity: 1, piano_q: 1, pq_curious: 1 }, if: { flag: "pq_curious", max: 0 } },
+        { text: "That song, by the way. It was beautiful.", goto: "ch2_piano_warm", set: { spark: 1, piano_q: 1, pq_warm: 1 }, if: { flag: "pq_warm", max: 0 } },
+        { text: "How long did you play?", goto: "ch2_piano_curious", set: { curiosity: 1, piano_q: 1, pq_curious: 1 }, if: { flag: "pq_curious", max: 0 } },
         { text: "And the noise? Should you be playing up there at all?", goto: "ch2_piano_careful", set: { trust: 1, piano_q: 1, pq_careful: 1 }, if: { flag: "pq_careful", max: 0 } },
+        { text: "How do we get you out of there?", goto: "ch2_out", set: { pq_out: 1 }, if: { flag: "pq_out", max: 0 } },
         { text: "What else is up there?", goto: "ch2_wristband" }
       ]
     },
@@ -831,24 +984,33 @@ window.NIGHTDESK_STORY = {
         { text: "it was a sticky F in a dead building. but thank you", delay: "7s" },
         { text: "nobody's said that to me in a while. toto's a tough crowd", delay: "6s" }
       ],
-      goto: [{ if: { flag: "piano_q", min: 3 }, goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
+      goto: [{ if: [{ flag: "piano_q", min: 3 }, { flag: "pq_out", min: 1 }], goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
     },
 
     ch2_piano_curious: {
       messages: [
         { text: "six years of lessons from my mom, who learned from a record. we did clementi and teresa teng. in that order, every night", delay: "10s" },
-        { text: "i quit when dad died. hands were needed elsewhere", delay: "8s" }
+        { text: "then i quit. that's a longer story", delay: "8s" }
       ],
-      goto: [{ if: { flag: "piano_q", min: 3 }, goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
+      goto: [{ if: [{ flag: "piano_q", min: 3 }, { flag: "pq_out", min: 1 }], goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
     },
 
     ch2_piano_careful: {
       messages: [
         { text: "lol you sound like my mother", delay: "6s" },
-        { text: "it knows where i am. noise doesn't change that", delay: "8s" },
-        { text: "silence is what it listens for", delay: "5s" }
+        { text: "it knows i'm up here. a piano doesn't tell it anything new", delay: "8s" },
+        { text: "it's when the place goes quiet that it listens. one buzz from a phone and it knows which door", delay: "8s" }
       ],
-      goto: [{ if: { flag: "piano_q", min: 3 }, goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
+      goto: [{ if: [{ flag: "piano_q", min: 3 }, { flag: "pq_out", min: 1 }], goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
+    },
+
+    ch2_out: {
+      messages: [
+        { text: "working on it. the car won't take me and the stairs don't go down", delay: "9s" },
+        { text: "so i'm trying doors. and you've got a note that says ask marjorie", delay: "8s" },
+        { text: "not by text. she'll want to see your face first", delay: "6s" }
+      ],
+      goto: [{ if: [{ flag: "piano_q", min: 3 }, { flag: "pq_out", min: 1 }], goto: "ch2_wristband" }, { goto: "ch2_piano_hub" }]
     },
 
     ch2_wristband: {
@@ -856,7 +1018,7 @@ window.NIGHTDESK_STORY = {
         { text: "found this under the couch", delay: "25s" },
         { image: "wristband", caption: "Sent 1 photo", delay: "6s", set: { k_wristband: 1 } },
         { text: "PT-09. there are rooms down the hall with numbers on the doors. 1 to 13. beds with straps", delay: "11s" },
-        { text: "ashgrove again. your clipping was right, desk", delay: "8s" }
+        { text: "ashgrove again. the clipping was right, desk", delay: "8s" }
       ],
       choices: [
         { text: "Desk?", goto: "ch2_desk_name", set: { wq_desk: 1 } },
@@ -869,10 +1031,12 @@ window.NIGHTDESK_STORY = {
     ch2_wristband_hub: {
       messages: [],
       choices: [
-        { text: "Desk?", goto: "ch2_desk_name", set: { wq_desk: 1 }, if: { flag: "wq_desk", max: 0 } },
+        { text: "Did you call me desk?", goto: "ch2_desk_name", set: { wq_desk: 1 }, if: { flag: "wq_desk", max: 0 } },
+        { text: "The thing reading over your shoulder. What is it?", goto: "ch2_it", set: { wq_it: 1 }, if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_it", max: 0 }] },
         { text: "What is LANTERN?", goto: "ch2_lantern", set: { curiosity: 1, wq_lantern: 1 }, if: { flag: "wq_lantern", max: 0 } },
-        { text: "Dana, get out of that room.", goto: "ch2_getout", set: { trust: 1, wq_out: 1 }, if: { flag: "wq_out", max: 0 } },
-        { text: "Is that a tattoo on your wrist?", goto: "ch2_tattoo", set: { wq_tattoo: 1 }, if: { flag: "wq_tattoo", max: 0 } }
+        { text: "You're still in that room, aren't you. Move.", goto: "ch2_getout", set: { trust: 1, wq_out: 1 }, if: { flag: "wq_out", max: 0 } },
+        { text: "Is that a tattoo on your wrist?", goto: "ch2_tattoo", set: { wq_tattoo: 1 }, if: { flag: "wq_tattoo", max: 0 } },
+        { text: "Okay. Keep moving.", goto: "ch2_game", if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_lantern", min: 1 }, { flag: "wq_out", min: 1 }] }
       ]
     },
 
@@ -881,17 +1045,25 @@ window.NIGHTDESK_STORY = {
         { text: "three triangles. yes", delay: "6s" },
         { text: "long story. not today. today i'm busy being a ghost", delay: "7s", set: { k_tattoo: 1 } }
       ],
-      goto: [{ if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_lantern", min: 1 }, { flag: "wq_out", min: 1 }], goto: "ch2_game" }, { goto: "ch2_wristband_hub" }]
+      goto: "ch2_wristband_hub"
     },
 
     ch2_desk_name: {
       messages: [
         { text: "that's you. desk. you're the desk now", delay: "6s" },
         { text: "don't tell me your name. i'm serious. it reads over my shoulder, and it collects names", delay: "10s" },
-        { text: "it's read everything we've sent today. the wall too. that's fine. it already knows what's on that wall. doug's people don't", delay: "9s" },
+        { text: "it's read everything we've sent today. the wall too. that's fine. it already knows what's on that wall", delay: "9s" },
         { text: "desk is fine. desk is safe. i kind of like it", delay: "6s" }
       ],
-      goto: [{ if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_lantern", min: 1 }, { flag: "wq_out", min: 1 }], goto: "ch2_game" }, { goto: "ch2_wristband_hub" }]
+      goto: "ch2_wristband_hub"
+    },
+
+    ch2_it: {
+      messages: [
+        { text: "if i knew that it'd be on the wall", delay: "8s" },
+        { text: "it hums, it listens, and it types like us. that's my whole file", delay: "8s" }
+      ],
+      goto: "ch2_wristband_hub"
     },
 
     ch2_lantern: {
@@ -899,7 +1071,7 @@ window.NIGHTDESK_STORY = {
         { text: "i don't know yet. it's on the wristband, and it's stenciled on a door my card doesn't work on. that one and the one at the top of the stairs. no reader. just a keyhole", delay: "9s" },
         { text: "whatever it was, they did it to people with numbers instead of names", delay: "8s" }
       ],
-      goto: [{ if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_lantern", min: 1 }, { flag: "wq_out", min: 1 }], goto: "ch2_game" }, { goto: "ch2_wristband_hub" }]
+      goto: "ch2_wristband_hub"
     },
 
     ch2_getout: {
@@ -907,13 +1079,13 @@ window.NIGHTDESK_STORY = {
         { text: "moving", delay: "5s" },
         { text: "hallway. better. you worry like a person with a name", delay: "8s" }
       ],
-      goto: [{ if: [{ flag: "wq_desk", min: 1 }, { flag: "wq_lantern", min: 1 }, { flag: "wq_out", min: 1 }], goto: "ch2_game" }, { goto: "ch2_wristband_hub" }]
+      goto: "ch2_wristband_hub"
     },
 
     ch2_game: {
       messages: [
-        { text: "i've got maybe two hours before it gets loud. entertain me, desk", delay: "20s" },
-        { text: "two truths and a lie. 1. i dropped out of high school at fifteen. 2. i tended bar at a place called the lucky devil. 3. i've never been outside oregon", delay: "14s" }
+        { text: "i've got a while before the car. entertain me, desk", delay: "20s" },
+        { text: "two truths and a lie. 1. i dropped out of high school at fifteen. 2. i tended bar at a place called the sorry otter. 3. i've never been outside oregon", delay: "14s" }
       ],
       choices: [
         { text: "The lie is 1. You finished school.", goto: "ch2_game_wrong" },
@@ -925,14 +1097,14 @@ window.NIGHTDESK_STORY = {
     ch2_game_wrong: {
       messages: [
         { text: "nope. fifteen. dad died, the laundromat needed hands, school didn't", delay: "9s" },
-        { text: "the lie is 3. sacramento, every christmas. my mom and her husband live there. the lucky devil is real and i'm not proud of it", delay: "11s" }
+        { text: "the lie is 3. sacramento, every christmas. my mom and her husband live there. the sorry otter is real and i'm not proud of it", delay: "11s" }
       ],
       goto: "ch2_game_turn"
     },
 
     ch2_game_wrong2: {
       messages: [
-        { text: "the lucky devil is extremely real. SE powell. sticky floor, two pool tables, a regular named gus who tipped in scratch tickets", delay: "11s" },
+        { text: "the sorry otter is extremely real. SE foster. sticky floor, two pool tables, a regular named gus who tipped in scratch tickets", delay: "11s" },
         { text: "the lie is 3. sacramento, every christmas. my mom and her husband live there", delay: "9s" }
       ],
       goto: "ch2_game_turn"
@@ -959,7 +1131,7 @@ window.NIGHTDESK_STORY = {
 
     ch2_game_need: {
       messages: [
-        { text: "same. that's how this place gets you. it doesn't look for heroes. it looks for people who need the room. nobody comes looking for them", delay: "11s" }
+        { text: "same, minus the bed. that's how this place gets you. it doesn't look for heroes. it looks for people who can't say no to a paycheck. nobody comes looking for them", delay: "11s" }
       ],
       goto: "ch2_end"
     },
@@ -982,13 +1154,26 @@ window.NIGHTDESK_STORY = {
 
     ch2_end: {
       messages: [
+        { status: "online", delay: "day", if: { flag: "hour", min: 22 } },
+        { status: "online", delay: "day", if: { flag: "hour", max: 9 } },
         { text: "it's getting quiet", delay: "90s" },
         { text: "that's the bad kind", delay: "4s" },
-        { text: "one practical thing. my clock doesn't keep yours. right now mine says about one. if it keeps running like this, the next 3:12 lands around {window} your time", delay: "16s" },
+        { text: "every time the car comes my clock jumps back to midnight and stops. now it's running again, and not at your speed", delay: "12s" },
+        { text: "and what time is it for you right now?", delay: "6s" }
+      ],
+      choices: [
+        { text: "{time}", goto: "ch2_end_2" }
+      ]
+    },
+
+    ch2_end_2: {
+      messages: [
+        { text: "then my next 3:12 should be around {window} your time", delay: "10s" },
         { text: "when are you off the desk?", delay: "6s" }
       ],
       choices: [
-        { text: "Eight. I lock up at eight.", goto: "ch2_sleep_normal", set: { sleep_normal: 1 } },
+        { text: "Eight. I lock up at eight.", goto: "ch2_sleep_normal", set: { sleep_normal: 1 }, if: { flag: "hour", max: 19 } },
+        { text: "I'm already off. The desk's locked.", goto: "ch2_sleep_off", set: { sleep_normal: 1 }, if: { flag: "hour", min: 20 } },
         { text: "Whenever I want. Nobody checks.", goto: "ch2_sleep_late" },
         { text: "Tell me when to be done.", goto: "ch2_sleep_wake", set: { trust: 1 } }
       ]
@@ -996,7 +1181,15 @@ window.NIGHTDESK_STORY = {
 
     ch2_sleep_normal: {
       messages: [
-        { text: "lock up early tonight. then it's sleep-in after. lucky. i had to sit in that chair till seven", delay: "8s" },
+        { text: "then make it a little before. you get to sleep after. lucky. i had to sit in that chair till seven", delay: "8s" },
+        { text: "if anything happens while you're asleep later, i'll keep it short and tell you the rest when you're up. nothing you miss while you sleep is your fault. remember i said that", delay: "12s" }
+      ],
+      goto: "ch2_rule"
+    },
+
+    ch2_sleep_off: {
+      messages: [
+        { text: "good. then you're halfway there. you get to sleep after. lucky. i had to sit in that chair till seven", delay: "8s" },
         { text: "if anything happens while you're asleep later, i'll keep it short and tell you the rest when you're up. nothing you miss while you sleep is your fault. remember i said that", delay: "12s" }
       ],
       goto: "ch2_rule"
@@ -1004,7 +1197,8 @@ window.NIGHTDESK_STORY = {
 
     ch2_sleep_late: {
       messages: [
-        { text: "doug checks. he watches camera 6 like it's cable. lock up a little early tonight. he won't notice fifteen minutes", delay: "7s" },
+        { text: "doug checks. he goes through camera 6 the next day like it's cable. close up a little early tonight. fifteen minutes he'll let slide", delay: "7s", if: { flag: "hour", max: 19 } },
+        { text: "doug checks. he goes through camera 6 the next day like it's cable", delay: "7s", if: { flag: "hour", min: 20 } },
         { text: "and if it comes while you're not looking, i'll tell you what happened. nothing you miss is on you", delay: "10s" }
       ],
       goto: "ch2_rule"
@@ -1012,25 +1206,49 @@ window.NIGHTDESK_STORY = {
 
     ch2_sleep_wake: {
       messages: [
-        { text: "before {window}. lock up, go up, lock your door", delay: "6s" },
-        { text: "after that i'll wake you for people. not for noises. deal?", delay: "7s" }
+        { text: "i'll tell you. and after that i'll wake you for people. not for noises", delay: "7s" }
       ],
       goto: "ch2_rule"
     },
 
     ch2_rule: {
       messages: [
-        { text: "rule for tonight. lock up as soon as we're done here. be in 11C by {window} with the door locked. whatever you hear through the ceiling, you stay there. you don't come back down to the lobby. you don't help anyone into the elevator", delay: "10s" },
-        { set: { k_stay_rule: 1 }, text: "and if someone's already in it at my 3:12, they stay in it. the doors open on a floor that looks like yours. same carpet, same light. it isn't. i stepped out. that's the whole story of how i got here", delay: "13s" },
-        { text: "stay in the car, keep pressing L. that's all i know so far. it's more than i knew", delay: "8s" },
-        { text: "phone on you around {window}. if anyone else texts the desk, you tell me before you answer them", delay: "11s" },
+        { text: "rule for tonight. be in 11C before {window} with the door locked. whatever you hear through the ceiling, you stay there", delay: "9s" },
+        { text: "you don't come back down to the lobby. you don't help anyone into the elevator", delay: "6s" },
+        { text: "take the stairs up. yes, all eleven. complain tomorrow", delay: "6s" },
+        { set: { k_stay_rule: 1 }, text: "if someone's already in the elevator at my 3:12, they stay in it", delay: "8s" },
+        { text: "the doors open and it looks like your floor. same carpet, same light. you don't see the ashtrays till you've stepped out. i stepped out", delay: "10s" }
+      ],
+      choices: [
+        { text: "Who would be in the elevator?", goto: "ch2_rule_2", set: { rule_who: 1 } },
+        { text: "And if they step out?", goto: "ch2_rule_2", set: { rule_out: 1 } }
+      ]
+    },
+
+    ch2_rule_2: {
+      messages: [
+        { text: "nobody, i hope", delay: "6s", if: { flag: "rule_who", min: 1 } },
+        { text: "then they're up here with me", delay: "6s", if: { flag: "rule_out", min: 1 } },
+        { text: "the car won't move for me. i think that's because i stepped out. so they don't step out. they stay in and keep pressing L. it's a guess. it's the only one i've got", delay: "9s" },
+        { text: "i'll be back on before the car comes. if anyone else texts the desk then, you tell me before you answer them", delay: "9s" },
         { text: "one more thing. that LANTERN door. i knocked on it", delay: "10s", knows: ["k_wristband"] },
-        { text: "something knocked back. twice. like it was counting", delay: "7s" },
+        { text: "something knocked back. twice. like it was counting", delay: "7s" }
+      ],
+      choices: [
+        { text: "Don't knock again.", goto: "ch2_knock", set: { knock_dont: 1 } },
+        { text: "What did it sound like?", goto: "ch2_knock", set: { knock_what: 1 } }
+      ]
+    },
+
+    ch2_knock: {
+      messages: [
+        { text: "wasn't planning to", delay: "6s", if: { flag: "knock_dont", min: 1 } },
+        { text: "patient", delay: "8s", if: { flag: "knock_what", min: 1 } },
         { text: "i have to go dark", delay: "8s" },
         { text: "🐈", delay: "3s", if: { flag: "fed_toto", min: 1 } },
         { status: "offline" }
       ],
-      endOfChapter: { title: "End of Chapter 2", subtitle: "You've seen Dana's wall. Something behind the LANTERN door knocked back.", next: "ch3_start" }
+      endOfChapter: { title: "End of Chapter 2", subtitle: "You have a yellow note, a rule, and until {window}.", next: "ch3_start" }
     },
 
     // ---------- Night 2: Tom in 11A takes the elevator. The player talks to two people at once. ----------
